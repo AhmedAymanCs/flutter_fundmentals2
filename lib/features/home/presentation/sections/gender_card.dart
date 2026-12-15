@@ -20,7 +20,8 @@ class GenderCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: EdgeInsets.symmetric(horizontal: 5),
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 5),
           decoration: BoxDecoration(
             color: isPressed
                 ? ColorManager.lightGrayPressedColor
@@ -34,9 +35,10 @@ class GenderCard extends StatelessWidget {
                 size: 100,
                 color: Colors.white,
               ),
+              Spacer(),
               Text(
                 gender == Gender.male ? 'Male' : 'Female',
-                style: TextStyleManager.white30Bold,
+                style: TextStyleManager.gray20Regular,
               ),
             ],
           ),
