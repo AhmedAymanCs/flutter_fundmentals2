@@ -30,6 +30,8 @@ class AppBarStylesManger {
   static final AppBar primaryAppBar = AppBar(
     title: Text('Bmi', style: TextStyleManager.white30Bold),
     centerTitle: true,
+    automaticallyImplyLeading: false,
+    automaticallyImplyActions: false,
     elevation: 5,
     shadowColor: Colors.black,
   );
