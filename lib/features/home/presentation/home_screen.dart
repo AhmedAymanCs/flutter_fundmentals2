@@ -22,11 +22,11 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: Text('Bmi', style: TextStyleManager.white30Bold),
         centerTitle: true,
-        elevation: 11,
+        elevation: 5,
         shadowColor: Colors.black,
       ),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(10.0),
         child: Column(
           children: [
             Expanded(
