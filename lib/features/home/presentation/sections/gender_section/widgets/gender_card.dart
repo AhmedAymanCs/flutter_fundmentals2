@@ -24,7 +24,7 @@ class GenderCard extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 5),
           decoration: BoxDecoration(
             color: isPressed
-                ? ColorManager.lightGrayPressedColor
+                ? ColorManager.secColor
                 : ColorManager.lightGrayColor,
             borderRadius: BorderRadius.circular(30),
           ),
