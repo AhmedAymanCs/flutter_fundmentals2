@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundmentals2/core/enums/gender.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 import 'package:flutter_fundmentals2/features/home/sections/gender_section/gender_section.dart';
 import 'package:flutter_fundmentals2/features/home/sections/height_section/height_section.dart';
@@ -12,6 +13,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   double height = 100;
+  Gender gender = Gender.male;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          GenderSection(),
+          GenderSection(gender: gender),
           const SizedBox(height: 10),
           HeightSection(height: height, onChanged: (value) => height = value),
         ],

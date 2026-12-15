@@ -3,14 +3,20 @@ import 'package:flutter_fundmentals2/core/enums/gender.dart';
 import 'package:flutter_fundmentals2/features/home/sections/gender_card.dart';
 
 class GenderSection extends StatefulWidget {
-  const GenderSection({super.key});
+  final Gender gender;
+  const GenderSection({super.key, required this.gender});
 
   @override
   State<GenderSection> createState() => _GenderSectionState();
 }
 
 class _GenderSectionState extends State<GenderSection> {
-  Gender selectedGender = Gender.male;
+  late Gender selectedGender;
+  @override
+  void initState() {
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
