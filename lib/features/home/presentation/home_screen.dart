@@ -29,23 +29,29 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
-            GenderSection(
-              gender: controller.gender,
-              onChanged: controller.setGender,
+            Expanded(
+              child: GenderSection(
+                gender: controller.gender,
+                onChanged: controller.setGender,
+              ),
             ),
-            const SizedBox(height: 35),
-            HeightSection(
-              height: controller.height,
-              onChanged: controller.setHeight,
+            const SizedBox(height: 20),
+            Expanded(
+              child: HeightSection(
+                height: controller.height,
+                onChanged: controller.setHeight,
+              ),
             ),
-            const SizedBox(height: 35),
-            WeightAndAgeSection(
-              weight: controller.weight,
-              age: controller.age,
-              onWeightChanged: controller.setWeight,
-              onAgeChanged: controller.setAge,
+            const SizedBox(height: 10),
+            Expanded(
+              child: WeightAndAgeSection(
+                weight: controller.weight,
+                age: controller.age,
+                onWeightChanged: controller.setWeight,
+                onAgeChanged: controller.setAge,
+              ),
             ),
-            const Spacer(),
+
             MainButton(onTap: () {}, title: 'Calculate'),
           ],
         ),
