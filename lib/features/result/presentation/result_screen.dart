@@ -31,7 +31,17 @@ class ResultScreen extends StatelessWidget {
                     Text(
                       data.bmiStatus.label,
                       style: TextStyleManager.white30Bold.copyWith(
-                        color: Colors.deepOrange,
+                        color: controller.selectColorDependedOnStatus(
+                          data.bmiStatus,
+                        ),
+                      ),
+                    ),
+                    Text(
+                      data.bmi.toStringAsFixed(1),
+                      style: TextStyleManager.white30Bold.copyWith(
+                        color: controller.selectColorDependedOnStatus(
+                          data.bmiStatus,
+                        ),
                       ),
                     ),
                   ],

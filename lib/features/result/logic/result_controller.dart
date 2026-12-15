@@ -22,5 +22,5 @@ class ResultController {
     } else {
       Navigator.pushNamedAndRemoveUntil(context, Routes.home, (_) => false);
     }
-  }
+  } //
 }
