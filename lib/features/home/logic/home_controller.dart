@@ -36,6 +36,8 @@ class HomeController {
       weight: weight,
       height: height,
       gender: gender,
+      bmiStatus: bmiStatus,
+      bmi: bmi,
     );
   }
 

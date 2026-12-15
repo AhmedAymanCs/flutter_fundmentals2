@@ -25,3 +25,12 @@ class TextStyleManager {
     color: ColorManager.grayTextColor,
   );
 }
+
+class AppBarStylesManger {
+  static final AppBar primaryAppBar = AppBar(
+    title: Text('Bmi', style: TextStyleManager.white30Bold),
+    centerTitle: true,
+    elevation: 5,
+    shadowColor: Colors.black,
+  );
+}

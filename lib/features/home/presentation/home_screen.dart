@@ -19,12 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Bmi', style: TextStyleManager.white30Bold),
-        centerTitle: true,
-        elevation: 5,
-        shadowColor: Colors.black,
-      ),
+      appBar: AppBarStylesManger.primaryAppBar,
       body: Padding(
         padding: const EdgeInsets.all(10.0),
         child: Column(
