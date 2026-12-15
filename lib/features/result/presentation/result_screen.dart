@@ -13,7 +13,7 @@ class ResultScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBarStylesManger.primaryAppBar,
       body: Padding(
-        padding: const EdgeInsets.all(15.0),
+        padding: const EdgeInsets.all(10.0),
         child: Column(
           crossAxisAlignment: .start,
           children: [
