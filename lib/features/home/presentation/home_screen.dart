@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
-import 'package:flutter_fundmentals2/features/home/sections/gender_section/gender_section.dart';
-import 'package:flutter_fundmentals2/features/home/sections/height_section/height_section.dart';
+import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/gender_section.dart';
+import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/theme_manager.dart';
-import 'package:flutter_fundmentals2/features/home/home_screen.dart';
+import 'package:flutter_fundmentals2/features/home/presentation/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
