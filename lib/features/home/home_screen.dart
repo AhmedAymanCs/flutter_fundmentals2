@@ -26,7 +26,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: Column(
         children: [
-          GenderSection(gender: gender),
+          GenderSection(gender: gender, onChanged: (value) => gender = value),
           const SizedBox(height: 10),
           HeightSection(height: height, onChanged: (value) => height = value),
         ],
