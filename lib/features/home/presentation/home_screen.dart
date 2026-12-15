@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
+import 'package:flutter_fundmentals2/core/widgets/main_button.dart';
 import 'package:flutter_fundmentals2/features/home/logic/home_controller.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/gender_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
@@ -45,13 +46,7 @@ class _HomeScreenState extends State<HomeScreen> {
               onAgeChanged: controller.setAge,
             ),
             const Spacer(),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () {},
-                child: const Text('Calculate'),
-              ),
-            ),
+            MainButton(onTap: () {}, title: 'Calculate'),
           ],
         ),
       ),
