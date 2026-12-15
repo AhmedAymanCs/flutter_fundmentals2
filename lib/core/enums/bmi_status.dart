@@ -1,11 +1,36 @@
+import 'package:flutter/material.dart';
+
 enum BmiStatus {
-  underweight('Underweight'),
-  normal('Normal'),
-  overweight('Overweight'),
-  obese('Obese');
+  underweight(
+    label: 'Underweight',
+    color: Colors.blue,
+    advice: 'Your weight is below normal. Try to eat more nutritious food.',
+  ),
+  normal(
+    label: 'Normal',
+    color: Colors.green,
+    advice: 'You Have a Normal Body Weight,Good Job.',
+  ),
+  overweight(
+    label: 'Overweight',
+    color: Colors.orange,
+    advice: 'Your weight is above normal. Try to exercise more regularly.',
+  ),
+  obese(
+    label: 'Obese',
+    color: Colors.red,
+    advice: 'Consider talking to a doctor about a healthy weight plan.',
+  );
 
   final String label;
-  const BmiStatus(this.label);
+  final Color color;
+  final String advice;
+
+  const BmiStatus({
+    required this.label,
+    required this.color,
+    required this.advice,
+  });
 
   static BmiStatus fromBmi(double bmi) {
     if (bmi < 18.5) return BmiStatus.underweight;
