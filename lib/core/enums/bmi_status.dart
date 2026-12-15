@@ -33,9 +33,14 @@ enum BmiStatus {
   });
 
   static BmiStatus fromBmi(double bmi) {
-    if (bmi < 18.5) return BmiStatus.underweight;
-    if (bmi < 25) return BmiStatus.normal;
-    if (bmi < 30) return BmiStatus.overweight;
-    return BmiStatus.obese;
+    if (bmi < 18.5) {
+      return BmiStatus.underweight;
+    } else if (bmi < 25) {
+      return BmiStatus.normal;
+    } else if (bmi < 30) {
+      return BmiStatus.overweight;
+    } else {
+      return BmiStatus.obese;
+    }
   }
 }
