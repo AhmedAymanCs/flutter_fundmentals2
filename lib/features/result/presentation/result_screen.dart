@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
+import 'package:flutter_fundmentals2/core/widgets/main_button.dart';
 import 'package:flutter_fundmentals2/features/home/data/models/bmi_data_model.dart';
 
 class ResultScreen extends StatelessWidget {
@@ -18,7 +20,10 @@ class ResultScreen extends StatelessWidget {
             Text('Your Result', style: TextStyleManager.white40Bold),
             Expanded(
               child: Container(
-                decoration: BoxDecoration(),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(30),
+                  color: ColorManager.lightGrayPressedColor,
+                ),
                 child: Column(
                   children: [
                     Text(
@@ -31,6 +36,7 @@ class ResultScreen extends StatelessWidget {
                 ),
               ),
             ),
+            MainButton(onTap: () {}, title: 'Re-calculate'),
           ],
         ),
       ),
