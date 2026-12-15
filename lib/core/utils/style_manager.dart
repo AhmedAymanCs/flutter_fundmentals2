@@ -7,6 +7,11 @@ class TextStyleManager {
     color: Colors.white,
     fontWeight: FontWeight.bold,
   );
+  static const TextStyle white40Bold = TextStyle(
+    fontSize: 40,
+    color: Colors.white,
+    fontWeight: FontWeight.bold,
+  );
   static const TextStyle gray20Regular = TextStyle(
     fontSize: 20,
     fontWeight: FontWeight.w400,

@@ -12,7 +12,7 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  double height = 100;
+  double height = 150;
   Gender gender = Gender.male;
 
   @override

@@ -4,12 +4,16 @@ import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 
 class HeightSection extends StatefulWidget {
   final double height;
+  final double minValueSlider;
+  final double maxValueSlider;
   final ValueChanged<double> onChanged;
 
   const HeightSection({
     super.key,
     required this.height,
     required this.onChanged,
+    this.minValueSlider = 100,
+    this.maxValueSlider = 200,
   });
 
   @override
@@ -28,6 +32,7 @@ class _HeightSectionState extends State<HeightSection> {
   @override
   Widget build(BuildContext context) {
     return Container(
+      padding: EdgeInsets.symmetric(vertical: 32),
       height: 190,
       decoration: BoxDecoration(
         color: ColorManager.lightGrayPressedColor,
@@ -35,11 +40,11 @@ class _HeightSectionState extends State<HeightSection> {
       ),
       child: Column(
         children: [
-          Text("Height", style: TextStyleManager.white30Bold),
+          Text("Height", style: TextStyleManager.gray20Regular),
           RichText(
             text: TextSpan(
               text: '${_height.toInt()}',
-              style: TextStyleManager.white30Bold,
+              style: TextStyleManager.white40Bold,
               children: const [
                 TextSpan(
                   text: ' cm',
