@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_fundmentals2/core/enums/gender.dart';
+import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
+
+class GenderCard extends StatelessWidget {
+  final Gender gender;
+  final bool isPressed;
+  const GenderCard({super.key, required this.gender, this.isPressed = false});
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Container(
+        margin: EdgeInsets.symmetric(horizontal: 5),
+        decoration: BoxDecoration(
+          color: isPressed
+              ? ColorManager.secColor
+              : ColorManager.lightGrayColor,
+        ),
+        child: Column(
+          children: [
+            Icon(
+              gender == Gender.male ? Icons.male : Icons.female,
+              size: 100,
+              color: Colors.white,
+            ),
+            Text(
+              gender == Gender.male ? 'Male' : 'Female',
+              style: TextStyleManager.white30Bold,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
