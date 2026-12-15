@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
 
 class TextStyleManager {
   static const TextStyle white30Bold = TextStyle(
     fontSize: 30,
     color: Colors.white,
     fontWeight: FontWeight.bold,
+  );
+  static const TextStyle gray20Regular = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w400,
+    height: 1.0,
+    letterSpacing: 0,
+    color: ColorManager.grayTextColor,
   );
 }
