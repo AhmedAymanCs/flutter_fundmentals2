@@ -25,6 +25,7 @@ class GenderCard extends StatelessWidget {
             color: isPressed
                 ? ColorManager.lightGrayPressedColor
                 : ColorManager.lightGrayColor,
+            borderRadius: BorderRadius.circular(30),
           ),
           child: Column(
             children: [
