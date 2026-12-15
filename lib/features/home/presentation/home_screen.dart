@@ -51,8 +51,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 onAgeChanged: controller.setAge,
               ),
             ),
-
-            MainButton(onTap: () {}, title: 'Calculate'),
+            MainButton(
+              onTap: () => controller.navToResultWithData(context),
+              title: 'Calculate',
+            ),
           ],
         ),
       ),

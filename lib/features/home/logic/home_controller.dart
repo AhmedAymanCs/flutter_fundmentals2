@@ -1,7 +1,9 @@
 import 'dart:math';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_fundmentals2/core/enums/bmi_status.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
+import 'package:flutter_fundmentals2/core/router/routes.dart';
+import 'package:flutter_fundmentals2/features/home/data/models/bmi_data_model.dart';
 
 class HomeController {
   double height = 150;
@@ -28,4 +30,16 @@ class HomeController {
   double get bmi => weight / pow(height / 100, 2);
 
   BmiStatus get bmiStatus => BmiStatus.fromBmi(bmi);
+  BmiDataModel getInfo() {
+    return BmiDataModel(
+      age: age,
+      weight: weight,
+      height: height,
+      gender: gender,
+    );
+  }
+
+  void navToResultWithData(BuildContext context) {
+    Navigator.pushNamed(context, Routes.result, arguments: getInfo());
+  }
 }
