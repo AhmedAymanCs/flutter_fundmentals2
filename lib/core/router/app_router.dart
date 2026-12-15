@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/router/routes.dart';
 import 'package:flutter_fundmentals2/features/home/data/models/bmi_data_model.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/home_screen.dart';
-import 'package:flutter_fundmentals2/features/result/result_screen.dart';
+import 'package:flutter_fundmentals2/features/result/presentation/result_screen.dart';
 
 class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
