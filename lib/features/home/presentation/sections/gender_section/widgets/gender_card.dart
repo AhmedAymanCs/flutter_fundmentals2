@@ -6,30 +6,42 @@ import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 class GenderCard extends StatelessWidget {
   final Gender gender;
   final bool isPressed;
-  const GenderCard({super.key, required this.gender, this.isPressed = false});
+  final Function() onTap;
+  const GenderCard({
+    super.key,
+    required this.gender,
+    this.isPressed = false,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 5),
-        decoration: BoxDecoration(
-          color: isPressed
-              ? ColorManager.secColor
-              : ColorManager.lightGrayColor,
-        ),
-        child: Column(
-          children: [
-            Icon(
-              gender == Gender.male ? Icons.male : Icons.female,
-              size: 100,
-              color: Colors.white,
-            ),
-            Text(
-              gender == Gender.male ? 'Male' : 'Female',
-              style: TextStyleManager.white30Bold,
-            ),
-          ],
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          margin: const EdgeInsets.symmetric(horizontal: 5),
+          decoration: BoxDecoration(
+            color: isPressed
+                ? ColorManager.lightGrayPressedColor
+                : ColorManager.lightGrayColor,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Column(
+            children: [
+              Icon(
+                gender == Gender.male ? Icons.male : Icons.female,
+                size: 100,
+                color: Colors.white,
+              ),
+              Spacer(),
+              Text(
+                gender == Gender.male ? 'Male' : 'Female',
+                style: TextStyleManager.gray20Regular,
+              ),
+            ],
+          ),
         ),
       ),
     );

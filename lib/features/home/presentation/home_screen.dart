@@ -31,6 +31,7 @@ class _HomeScreenState extends State<HomeScreen> {
             GenderSection(gender: gender, onChanged: (value) => gender = value),
             const SizedBox(height: 10),
             HeightSection(height: height, onChanged: (value) => height = value),
+            const SizedBox(height: 10),
           ],
         ),
       ),

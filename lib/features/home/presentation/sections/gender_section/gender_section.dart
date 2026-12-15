@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
-import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_card.dart';
+import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/widgets/gender_card.dart';
 
 class GenderSection extends StatefulWidget {
   final Gender gender;
