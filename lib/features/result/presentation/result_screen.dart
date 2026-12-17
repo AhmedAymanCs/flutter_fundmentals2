@@ -49,14 +49,12 @@ class ResultScreen extends StatelessWidget {
                 ),
               ),
             ),
-            MainButton(
-              onTap: () {
-                Navigator.pop(context);
-              },
-              title: 'Re-calculate',
-            ),
           ],
         ),
+      ),
+      bottomNavigationBar: MainButton(
+        onTap: () => Navigator.pop(context),
+        title: 'Re-Calculate',
       ),
     );
   }

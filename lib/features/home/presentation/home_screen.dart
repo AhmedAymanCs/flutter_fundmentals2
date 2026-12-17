@@ -64,9 +64,12 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              MainButton(onTap: () => cubit.calculate(), title: 'Calculate'),
             ],
           ),
+        ),
+        bottomNavigationBar: MainButton(
+          onTap: () => cubit.calculate(),
+          title: 'Calculate',
         ),
       ),
     );
