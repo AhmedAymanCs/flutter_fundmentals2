@@ -4,7 +4,7 @@ import 'package:flutter_fundmentals2/core/router/routes.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 import 'package:flutter_fundmentals2/core/widgets/main_button.dart';
 import 'package:flutter_fundmentals2/features/home/logic/home_cubit.dart';
-import 'package:flutter_fundmentals2/features/home/logic/states.dart';
+import 'package:flutter_fundmentals2/features/home/logic/home_states.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/gender_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/weight_age_section.dart';

@@ -2,7 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fundmentals2/core/enums/bmi_status.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
 import 'package:flutter_fundmentals2/features/home/data/models/bmi_data_model.dart';
-import 'package:flutter_fundmentals2/features/home/logic/states.dart';
+import 'package:flutter_fundmentals2/features/home/logic/home_states.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(const HomeState());
