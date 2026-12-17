@@ -22,6 +22,8 @@ class HomeCubit extends Cubit<HomeState> {
   void calculate() {
     final meters = state.height / 100;
     final bmi = state.weight / (meters * meters);
+    // final bmi = state.weight / pow(2, meters);
+    //instractor Question <===================
 
     final data = BmiDataModel(
       age: state.age,
@@ -33,6 +35,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     emit(state.copyWith(status: HomeStatus.calcResult, bmiData: data));
-    // emit(state.copyWith(status: HomeStatus.initState)); instractor Question <===================
+    // emit(state.copyWith(status: HomeStatus.initState));// instractor Question <===================
   }
 }
