@@ -59,7 +59,7 @@ class _HeightSectionState extends State<HeightSection> {
             max: 200,
             value: _height,
             onChanged: (value) {
-              setState(() => _height = value);
+              _height = value;
               widget.onChanged(value);
             },
           ),

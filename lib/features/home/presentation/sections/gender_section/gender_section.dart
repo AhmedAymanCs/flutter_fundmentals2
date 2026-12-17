@@ -26,7 +26,7 @@ class _GenderSectionState extends State<GenderSection> {
   }
 
   void _select(Gender gender) {
-    setState(() => selectedGender = gender);
+    selectedGender = gender;
     widget.onChanged(gender);
   }
 

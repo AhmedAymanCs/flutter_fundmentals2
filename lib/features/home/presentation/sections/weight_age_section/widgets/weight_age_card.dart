@@ -29,7 +29,7 @@ class _WeightAgeCardState extends State<WeightAgeCard> {
   }
 
   void _update(int newValue) {
-    setState(() => _value = newValue);
+    _value = newValue;
     widget.onChanged(newValue);
   }
 
