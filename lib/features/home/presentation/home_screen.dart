@@ -9,6 +9,15 @@ import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_
 import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/weight_age_section.dart';
 
+class HomeScreenBlocProvider extends StatelessWidget {
+  const HomeScreenBlocProvider({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocProvider(create: (context) => HomeCubit(), child: HomeScreen());
+  }
+}
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 

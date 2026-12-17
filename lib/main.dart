@@ -14,14 +14,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => HomeCubit(),
-      child: MaterialApp(
-        theme: ThemeManager.lightTheme,
-        debugShowCheckedModeBanner: false,
-        onGenerateRoute: AppRouter.onGenerateRoute,
-        initialRoute: Routes.home,
-      ),
+    return MaterialApp(
+      theme: ThemeManager.lightTheme,
+      debugShowCheckedModeBanner: false,
+      onGenerateRoute: AppRouter.onGenerateRoute,
+      initialRoute: Routes.home,
     );
   }
 }
