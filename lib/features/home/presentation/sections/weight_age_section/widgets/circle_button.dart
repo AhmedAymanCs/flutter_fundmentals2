@@ -18,9 +18,13 @@ class CircleAddAndRemoveButton extends StatelessWidget {
       style: ElevatedButton.styleFrom(
         shape: const CircleBorder(),
         padding: const EdgeInsets.all(12),
-        backgroundColor: ColorManager.lightGrayPressedColor,
+        backgroundColor: ColorManager.greyBlue,
       ),
-      child: Icon(isAdd ? Icons.add : Icons.remove, color: Colors.white),
+      child: Icon(
+        isAdd ? Icons.add : Icons.remove,
+        color: Colors.white,
+        size: 32,
+      ),
     );
   }
 }

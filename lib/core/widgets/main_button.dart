@@ -15,6 +15,7 @@ class MainButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorManager.secColor,
           padding: EdgeInsets.symmetric(vertical: 10),
+          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
         onPressed: onTap,
         child: Text(title, style: TextStyleManager.white30SemiBold),
