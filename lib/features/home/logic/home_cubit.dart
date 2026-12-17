@@ -33,5 +33,6 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     emit(state.copyWith(status: HomeStatus.calcResult, bmiData: data));
+    // emit(state.copyWith(status: HomeStatus.initState)); instractor Question <===================
   }
 }

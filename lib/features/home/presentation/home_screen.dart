@@ -15,8 +15,14 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<HomeCubit>();
-    return BlocProvider(
-      create: (_) => HomeCubit(),
+    return BlocListener<HomeCubit, HomeState>(
+      listener: (sontext, state) => state.status == HomeStatus.calcResult
+          ? Navigator.pushNamed(
+              context,
+              Routes.result,
+              arguments: state.bmiData,
+            )
+          : {},
       child: Scaffold(
         appBar: AppBarStylesManger.primaryAppBar,
         body: Padding(
@@ -58,18 +64,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              BlocListener<HomeCubit, HomeState>(
-                listener: (BuildContext context, state) {
-                  if (state.status == HomeStatus.calcResult) {
-                    Navigator.pushNamed(
-                      context,
-                      Routes.result,
-                      arguments: state.bmiData,
-                    );
-                  }
-                },
-                child: MainButton(onTap: () {}, title: 'Calculate'),
-              ),
+              MainButton(onTap: () => cubit.calculate(), title: 'Calculate'),
             ],
           ),
         ),
