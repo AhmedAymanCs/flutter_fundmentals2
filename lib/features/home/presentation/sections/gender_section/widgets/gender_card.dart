@@ -33,7 +33,7 @@ class GenderCard extends StatelessWidget {
               Expanded(
                 child: Icon(
                   gender == Gender.male ? Icons.male : Icons.female,
-                  size: 100,
+                  size: 120,
                   color: Colors.white,
                 ),
               ),
