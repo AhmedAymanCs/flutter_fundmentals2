@@ -1,51 +1,77 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fundmentals2/core/router/routes.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 import 'package:flutter_fundmentals2/core/widgets/main_button.dart';
-import 'package:flutter_fundmentals2/features/home/logic/home_controller.dart';
+import 'package:flutter_fundmentals2/features/home/logic/home_cubit.dart';
+import 'package:flutter_fundmentals2/features/home/logic/states.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/gender_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/weight_age_section.dart';
 
 class HomeScreen extends StatelessWidget {
-  HomeScreen({super.key});
-
-  final HomeController controller = HomeController();
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBarStylesManger.primaryAppBar,
-      body: Padding(
-        padding: const EdgeInsets.all(10.0),
-        child: Column(
-          children: [
-            Expanded(
-              child: GenderSection(
-                gender: controller.gender,
-                onChanged: controller.setGender,
+    final cubit = context.read<HomeCubit>();
+    return BlocProvider(
+      create: (_) => HomeCubit(),
+      child: Scaffold(
+        appBar: AppBarStylesManger.primaryAppBar,
+        body: Padding(
+          padding: const EdgeInsets.all(10.0),
+          child: Column(
+            children: [
+              Expanded(
+                child: BlocBuilder<HomeCubit, HomeState>(
+                  buildWhen: (previous, current) =>
+                      previous.gender != current.gender,
+                  builder: (context, state) => GenderSection(
+                    gender: state.gender,
+                    onChanged: cubit.setGender,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: HeightSection(
-                height: controller.height,
-                onChanged: controller.setHeight,
+              const SizedBox(height: 20),
+              Expanded(
+                child: BlocBuilder<HomeCubit, HomeState>(
+                  buildWhen: (previous, current) =>
+                      previous.height != current.height,
+                  builder: (context, state) => HeightSection(
+                    height: state.height,
+                    onChanged: cubit.setHeight,
+                  ),
+                ),
               ),
-            ),
-            const SizedBox(height: 10),
-            Expanded(
-              child: WeightAndAgeSection(
-                weight: controller.weight,
-                age: controller.age,
-                onWeightChanged: controller.setWeight,
-                onAgeChanged: controller.setAge,
+              const SizedBox(height: 10),
+              Expanded(
+                child: BlocBuilder<HomeCubit, HomeState>(
+                  buildWhen: (previous, current) =>
+                      previous.weight != current.weight ||
+                      previous.age != current.age,
+                  builder: (context, state) => WeightAndAgeSection(
+                    weight: state.weight,
+                    age: state.age,
+                    onWeightChanged: cubit.setWeight,
+                    onAgeChanged: cubit.setAge,
+                  ),
+                ),
               ),
-            ),
-            MainButton(
-              onTap: () => controller.navToResultWithData(context),
-              title: 'Calculate',
-            ),
-          ],
+              BlocListener<HomeCubit, HomeState>(
+                listener: (BuildContext context, state) {
+                  if (state.status == HomeStatus.calcResult) {
+                    Navigator.pushNamed(
+                      context,
+                      Routes.result,
+                      arguments: state.bmiData,
+                    );
+                  }
+                },
+                child: MainButton(onTap: () {}, title: 'Calculate'),
+              ),
+            ],
+          ),
         ),
       ),
     );
