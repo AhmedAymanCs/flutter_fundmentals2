@@ -6,14 +6,9 @@ import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_
 import 'package:flutter_fundmentals2/features/home/presentation/sections/height_section/height_section.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/weight_age_section.dart';
 
-class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+class HomeScreen extends StatelessWidget {
+  HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
-}
-
-class _HomeScreenState extends State<HomeScreen> {
   final HomeController controller = HomeController();
 
   @override

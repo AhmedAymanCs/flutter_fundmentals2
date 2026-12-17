@@ -8,7 +8,7 @@ class AppRouter {
   static Route onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.home:
-        return MaterialPageRoute(builder: (_) => const HomeScreen());
+        return MaterialPageRoute(builder: (_) => HomeScreen());
       case Routes.result:
         final BmiDataModel userData = settings.arguments as BmiDataModel;
         return MaterialPageRoute(builder: (_) => ResultScreen(data: userData));
