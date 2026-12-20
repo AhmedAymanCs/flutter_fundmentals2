@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fundmentals2/core/enums/bmi_status.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
@@ -21,9 +23,7 @@ class HomeCubit extends Cubit<HomeState> {
 
   void calculate() {
     final meters = state.height / 100;
-    final bmi = state.weight / (meters * meters);
-    // final bmi = state.weight / pow(2, meters);
-    //instractor Question <===================
+    final bmi = state.weight / pow(meters, 2);
 
     final data = BmiDataModel(
       age: state.age,
@@ -35,6 +35,5 @@ class HomeCubit extends Cubit<HomeState> {
     );
 
     emit(state.copyWith(status: HomeStatus.calcResult, bmiData: data));
-    // emit(state.copyWith(status: HomeStatus.initState));// instractor Question <===================
   }
 }
