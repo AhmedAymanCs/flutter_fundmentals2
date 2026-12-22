@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/gender_section/widgets/gender_card.dart';
 
 class GenderSection extends StatefulWidget {
@@ -33,7 +34,7 @@ class _GenderSectionState extends State<GenderSection> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 180,
+      height: PixelSize.s170h,
       child: Row(
         children: [
           GenderCard(
