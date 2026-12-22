@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/enums/gender.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 
 class GenderCard extends StatelessWidget {
@@ -20,20 +21,20 @@ class GenderCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 30),
-          margin: const EdgeInsets.symmetric(horizontal: 5),
+          padding: AppPadding.v20,
+          margin: AppPadding.h8,
           decoration: BoxDecoration(
             color: isPressed
                 ? ColorManager.lightGrayPressedColor
                 : ColorManager.lightGrayColor,
-            borderRadius: BorderRadius.circular(30),
+            borderRadius: AppRadius.r20,
           ),
           child: Column(
             children: [
               Expanded(
                 child: Icon(
                   gender == Gender.male ? Icons.male : Icons.female,
-                  size: 120,
+                  size: IconSizes.large,
                   color: Colors.white,
                 ),
               ),

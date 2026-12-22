@@ -104,23 +104,10 @@ class AppRadius {
   static BorderRadius get full => BorderRadius.circular(999.r);
 }
 
-class FontSize {
-  FontSize._();
-
-  static double get s10 => 10.sp;
-  static double get s12 => 12.sp;
-  static double get s14 => 14.sp;
-  static double get s16 => 16.sp;
-  static double get s18 => 18.sp;
-  static double get s20 => 20.sp;
-  static double get s24 => 24.sp;
-  static double get s32 => 32.sp;
-}
-
 class IconSizes {
   IconSizes._();
 
   static double get small => 16.r;
   static double get medium => 24.r;
-  static double get large => 32.r;
+  static double get large => 120.r;
 }

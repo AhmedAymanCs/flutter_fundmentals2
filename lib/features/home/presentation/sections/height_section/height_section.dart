@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/font_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 
 class HeightSection extends StatefulWidget {
@@ -32,25 +34,30 @@ class _HeightSectionState extends State<HeightSection> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: 32),
-      height: 190,
+      padding: AppPadding.v24,
+      height: PixelSize.s170h,
       decoration: BoxDecoration(
         color: ColorManager.lightGrayPressedColor,
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: AppRadius.r24,
       ),
       child: Column(
         children: [
           Text("Height", style: TextStyleManager.gray20Regular),
-          RichText(
-            text: TextSpan(
-              text: '${_height.toInt()}',
-              style: TextStyleManager.white40Bold,
-              children: const [
-                TextSpan(
-                  text: ' cm',
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.normal),
-                ),
-              ],
+          Expanded(
+            child: RichText(
+              text: TextSpan(
+                text: '${_height.toInt()}',
+                style: TextStyleManager.white40Bold,
+                children: [
+                  TextSpan(
+                    text: ' cm',
+                    style: TextStyle(
+                      fontSize: FontSize.s12,
+                      fontWeight: FontWeight.normal,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           Slider(

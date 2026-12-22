@@ -1,33 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/font_manager.dart';
 
 class TextStyleManager {
-  static const TextStyle white30Bold = TextStyle(
-    fontSize: 30,
+  static TextStyle _style({
+    required double fontSize,
+    required Color color,
+    FontWeight fontWeight = FontWeightManager.regular,
+    double? height,
+    double? letterSpacing,
+  }) {
+    return TextStyle(
+      fontSize: fontSize,
+      color: color,
+      fontWeight: fontWeight,
+      height: height,
+      letterSpacing: letterSpacing,
+    );
+  }
+
+  static TextStyle get white30Bold => _style(
+    fontSize: FontSize.s30,
     color: Colors.white,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeightManager.bold,
   );
-  static const TextStyle white30SemiBold = TextStyle(
-    fontSize: 30,
+
+  static TextStyle get white30SemiBold => _style(
+    fontSize: FontSize.s30,
     color: Colors.white,
-    fontWeight: FontWeight.w700,
+    fontWeight: FontWeightManager.semiBold,
   );
-  static const TextStyle white40Bold = TextStyle(
-    fontSize: 40,
+
+  static TextStyle get white40Bold => _style(
+    fontSize: FontSize.s40,
     color: Colors.white,
-    fontWeight: FontWeight.bold,
+    fontWeight: FontWeightManager.bold,
   );
-  static const TextStyle gray20Regular = TextStyle(
-    fontSize: 20,
-    fontWeight: FontWeight.w400,
+
+  static TextStyle get gray20Regular => _style(
+    fontSize: FontSize.s20,
+    color: ColorManager.grayTextColor,
     height: 1.0,
     letterSpacing: 0,
-    color: ColorManager.grayTextColor,
   );
 }
 
 class AppBarStylesManger {
-  static final AppBar primaryAppBar = AppBar(
+  static AppBar get primaryAppBar => AppBar(
     title: Text('Bmi', style: TextStyleManager.white30Bold),
     centerTitle: true,
     automaticallyImplyLeading: false,
