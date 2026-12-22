@@ -21,7 +21,7 @@ class GenderCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          padding: AppPadding.v20,
+          padding: AppPadding.v12,
           margin: AppPadding.h8,
           decoration: BoxDecoration(
             color: isPressed
