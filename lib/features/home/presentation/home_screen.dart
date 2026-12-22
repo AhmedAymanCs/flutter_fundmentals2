@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fundmentals2/core/router/routes.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 import 'package:flutter_fundmentals2/core/widgets/main_button.dart';
 import 'package:flutter_fundmentals2/features/home/logic/home_cubit.dart';
@@ -35,7 +36,7 @@ class HomeScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBarStylesManger.primaryAppBar,
         body: Padding(
-          padding: const EdgeInsets.all(10.0),
+          padding: AppPadding.all12,
           child: Column(
             children: [
               Expanded(
@@ -48,7 +49,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              Gap.h20,
               Expanded(
                 child: BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
@@ -59,7 +60,7 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 10),
+              Gap.h12,
               Expanded(
                 child: BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
