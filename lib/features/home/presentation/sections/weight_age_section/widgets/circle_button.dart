@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 
 class CircleAddAndRemoveButton extends StatelessWidget {
   final bool isAdd;
@@ -17,13 +18,13 @@ class CircleAddAndRemoveButton extends StatelessWidget {
       onPressed: onPressed,
       style: ElevatedButton.styleFrom(
         shape: const CircleBorder(),
-        padding: const EdgeInsets.all(12),
+        padding: AppPadding.all12,
         backgroundColor: ColorManager.greyBlue,
       ),
       child: Icon(
         isAdd ? Icons.add : Icons.remove,
         color: Colors.white,
-        size: 32,
+        size: IconSizes.medium,
       ),
     );
   }

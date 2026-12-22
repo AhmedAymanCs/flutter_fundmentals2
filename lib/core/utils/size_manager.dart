@@ -43,6 +43,7 @@ class PixelSize {
   static double get s65h => 65.h;
   static double get s70h => 70.h;
   static double get s80h => 80.h;
+  static double get s105h => 105.h;
   static double get s170h => 170.h;
   static double get s350h => 350.h;
 }

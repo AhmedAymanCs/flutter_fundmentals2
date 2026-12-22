@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/widgets/weight_age_card.dart';
 
 class WeightAndAgeSection extends StatelessWidget {
@@ -26,7 +27,7 @@ class WeightAndAgeSection extends StatelessWidget {
             onChanged: onWeightChanged,
           ),
         ),
-        const SizedBox(width: 10),
+        Gap.w12,
         Expanded(
           child: WeightAgeCard(
             title: 'Age',

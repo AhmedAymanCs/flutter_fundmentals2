@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 import 'package:flutter_fundmentals2/features/home/presentation/sections/weight_age_section/widgets/circle_button.dart';
 
@@ -36,7 +37,7 @@ class _WeightAgeCardState extends State<WeightAgeCard> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 190,
+      height: PixelSize.s170h,
       decoration: BoxDecoration(
         color: ColorManager.lightGrayPressedColor,
         borderRadius: BorderRadius.circular(30),
@@ -46,7 +47,7 @@ class _WeightAgeCardState extends State<WeightAgeCard> {
         children: [
           Text(widget.title, style: TextStyleManager.gray20Regular),
           Text('$_value', style: TextStyleManager.white30Bold),
-          const SizedBox(height: 10),
+          Gap.h12,
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -56,7 +57,7 @@ class _WeightAgeCardState extends State<WeightAgeCard> {
                   if (_value > 1) _update(_value - 1);
                 },
               ),
-              const SizedBox(width: 16),
+              Gap.w16,
               CircleAddAndRemoveButton(onPressed: () => _update(_value + 1)),
             ],
           ),
