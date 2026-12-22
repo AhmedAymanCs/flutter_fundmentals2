@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundmentals2/core/utils/colors_manager.dart';
+import 'package:flutter_fundmentals2/core/utils/size_manager.dart';
 import 'package:flutter_fundmentals2/core/utils/style_manager.dart';
 
 class MainButton extends StatelessWidget {
@@ -14,7 +15,7 @@ class MainButton extends StatelessWidget {
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
           backgroundColor: ColorManager.secColor,
-          padding: EdgeInsets.symmetric(vertical: 10),
+          padding: AppPadding.v12,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
         ),
         onPressed: onTap,
