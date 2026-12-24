@@ -15,12 +15,12 @@ class ResultScreen extends StatelessWidget {
       appBar: AppBarStylesManger.primaryAppBar,
       body: Padding(
         padding: AppPadding.all12,
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            Text('Your Result', style: TextStyleManager.white40Bold),
-            Expanded(
-              child: Container(
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text('Your Result', style: TextStyleManager.white40Bold),
+              Container(
                 margin: AppPadding.all24,
                 padding: AppPadding.all24,
                 decoration: BoxDecoration(
@@ -49,8 +49,8 @@ class ResultScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
       bottomNavigationBar: MainButton(

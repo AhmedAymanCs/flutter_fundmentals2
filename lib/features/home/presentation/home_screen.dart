@@ -35,12 +35,12 @@ class HomeScreen extends StatelessWidget {
           : {},
       child: Scaffold(
         appBar: AppBarStylesManger.primaryAppBar,
-        body: Padding(
-          padding: AppPadding.all12,
-          child: Column(
-            children: [
-              Expanded(
-                child: BlocBuilder<HomeCubit, HomeState>(
+        body: SingleChildScrollView(
+          child: Padding(
+            padding: AppPadding.all12,
+            child: Column(
+              children: [
+                BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
                       previous.gender != current.gender,
                   builder: (context, state) => GenderSection(
@@ -48,10 +48,8 @@ class HomeScreen extends StatelessWidget {
                     onChanged: cubit.setGender,
                   ),
                 ),
-              ),
-              Gap.h20,
-              Expanded(
-                child: BlocBuilder<HomeCubit, HomeState>(
+                Gap.h20,
+                BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
                       previous.height != current.height,
                   builder: (context, state) => HeightSection(
@@ -59,10 +57,8 @@ class HomeScreen extends StatelessWidget {
                     onChanged: cubit.setHeight,
                   ),
                 ),
-              ),
-              Gap.h12,
-              Expanded(
-                child: BlocBuilder<HomeCubit, HomeState>(
+                Gap.h12,
+                BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) =>
                       previous.weight != current.weight ||
                       previous.age != current.age,
@@ -73,8 +69,8 @@ class HomeScreen extends StatelessWidget {
                     onAgeChanged: cubit.setAge,
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
         bottomNavigationBar: MainButton(
